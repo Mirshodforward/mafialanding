@@ -1,4 +1,5 @@
 ---
+import Analytics from '@vercel/analytics/astro';
 import PixelSnow from '../components/PixelSnow.jsx';
 
 interface Props {
@@ -79,6 +80,8 @@ const {
     />
 
     <title>{title}</title>
+
+    <Analytics />
 
     <slot name="head" />
   </head>
