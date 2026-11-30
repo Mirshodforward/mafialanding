@@ -1,6 +1,7 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import PixelSnow from '../components/PixelSnow.jsx';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -30,6 +31,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Analytics />
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="author" content="Mafia Online" />
