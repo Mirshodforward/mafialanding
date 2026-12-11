@@ -22,7 +22,7 @@ const c = post[lang];
   hreflangs={blogHreflangs(post.slug)}
 >
   {postSchema(lang, post).map((s) => (
-    <script slot="head" type="application/ld+json" set:html={JSON.stringify(s)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, "\\u003c")} />
   ))}
   <BlogPostView lang={lang} post={post} />
 </Layout>

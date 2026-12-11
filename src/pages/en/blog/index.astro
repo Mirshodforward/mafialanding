@@ -16,7 +16,7 @@ const ui = BLOG_UI[lang];
   hreflangs={blogHreflangs()}
 >
   {indexSchema(lang).map((s) => (
-    <script slot="head" type="application/ld+json" set:html={JSON.stringify(s)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, "\\u003c")} />
   ))}
   <BlogIndexView lang={lang} />
 </Layout>
