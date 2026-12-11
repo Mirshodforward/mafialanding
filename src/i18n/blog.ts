@@ -28,7 +28,9 @@ export type Block =
   | { quote: string }
   | { answer: string }                                   // "Qisqa javob" — 40-80 word AEO box, place first
   | { table: { head: string[]; rows: string[][] } }      // comparison table (AI engines love these)
-  | { sources: Source[] };                               // external citations (E-E-A-T)
+  | { sources: Source[] }                                // external citations (E-E-A-T)
+  | { cta: { text: string; label: string; href: string } } // mid-article call to play (avtoblog posts)
+  | { links: { label: string; href: string }[] };         // "Read also" internal links (avtoblog posts)
 
 export interface PostContent {
   title: string;
@@ -68,6 +70,7 @@ export const BLOG_UI: Record<BlogLang, {
   faqTitle: string;
   answerLabel: string;
   sourcesLabel: string;
+  alsoLabel: string;
   ctaTitle: string;
   ctaText: string;
   ctaPlay: string;
@@ -92,6 +95,7 @@ export const BLOG_UI: Record<BlogLang, {
     faqTitle: "Tez-tez beriladigan savollar",
     answerLabel: "Qisqa javob",
     sourcesLabel: "Manbalar",
+    alsoLabel: "Shuningdek o‘qing",
     ctaTitle: "O'qidingmi? Endi o'ynab ko'r",
     ctaText: "Do'stlaringni chaqir, xona och va birinchi partiyangni hoziroq boshla.",
     ctaPlay: "Hoziroq o'ynash",
@@ -116,6 +120,7 @@ export const BLOG_UI: Record<BlogLang, {
     faqTitle: "Часто задаваемые вопросы",
     answerLabel: "Краткий ответ",
     sourcesLabel: "Источники",
+    alsoLabel: "Читайте также",
     ctaTitle: "Прочитал? Теперь сыграй",
     ctaText: "Зови друзей, создавай комнату и начни первую партию прямо сейчас.",
     ctaPlay: "Играть сейчас",
@@ -140,6 +145,7 @@ export const BLOG_UI: Record<BlogLang, {
     faqTitle: "Frequently asked questions",
     answerLabel: "Short answer",
     sourcesLabel: "Sources",
+    alsoLabel: "Read also",
     ctaTitle: "Done reading? Now play",
     ctaText: "Invite your friends, create a room and start your first game right now.",
     ctaPlay: "Play now",
@@ -151,7 +157,7 @@ export const BLOG_UI: Record<BlogLang, {
   },
 };
 
-export const POSTS: BlogPost[] = [
+const HAND_POSTS: BlogPost[] = [
   // ── 1. How to play ──────────────────────────────────────────────────────
   {
     slug: "how-to-play-mafia-online",
@@ -2285,6 +2291,22 @@ export const POSTS: BlogPost[] = [
   },
 
   ...SEO_POSTS,
+];
+
+/**
+ * Avtoblog (avtoblogyoz) yozgan maqolalar: src/data/blog/posts/<slug>.ts — `export default` BlogPost.
+ * Slug qo'lda yozilgan maqola bilan bir xil bo'lsa — o'sha maqola o'rnini egallaydi (manzil o'zgarmaydi);
+ * yangilari ro'yxat boshida, eng yangisi birinchi.
+ */
+const AUTO_POSTS: BlogPost[] = Object.values(
+  import.meta.glob<{ default: BlogPost }>("../data/blog/posts/*.ts", { eager: true }),
+).map((m) => m.default);
+const autoBySlug = new Map(AUTO_POSTS.map((p) => [p.slug, p]));
+const handSlugs = new Set(HAND_POSTS.map((p) => p.slug));
+
+export const POSTS: BlogPost[] = [
+  ...AUTO_POSTS.filter((p) => !handSlugs.has(p.slug)).sort((a, b) => b.date.localeCompare(a.date)),
+  ...HAND_POSTS.map((p) => autoBySlug.get(p.slug) ?? p),
 ];
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);

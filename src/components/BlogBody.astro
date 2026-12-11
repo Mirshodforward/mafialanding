@@ -50,6 +50,20 @@ const hostOf = (url: string) => {
           ))}
         </ul>
       </div>
+    ) : "cta" in b ? (
+      <aside class="inline-cta" role="note">
+        <p>{b.cta.text}</p>
+        <a href={b.cta.href} class="btn-gold" target="_blank" rel="noopener">{b.cta.label}</a>
+      </aside>
+    ) : "links" in b ? (
+      <nav class="also" aria-label={ui.alsoLabel}>
+        <div class="also-title">{ui.alsoLabel}</div>
+        <ul>
+          {b.links.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
     ) : (
       <p set:html={"p" in b ? b.p : ""} />
     )
@@ -157,4 +171,19 @@ const hostOf = (url: string) => {
   .sources a { color: var(--accent, var(--primary)); font-weight: 600; }
   .sources a:hover { text-decoration: underline; }
   .src-host { color: var(--text-dim); font-size: 0.85rem; margin-left: 8px; }
+
+  .inline-cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 18px 20px; border-radius: 16px;
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    background: var(--surface, rgba(255,255,255,0.03));
+  }
+  .inline-cta p { margin: 0; flex: 1 1 260px; color: var(--text); }
+  .also { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border, rgba(255,255,255,0.08)); }
+  .also-title { font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .also ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .also li { padding-left: 0; }
+  .also li::before { display: none; }
+  .also a { color: var(--accent, var(--primary)); font-weight: 600; }
+  .also a:hover { text-decoration: underline; }
 </style>
