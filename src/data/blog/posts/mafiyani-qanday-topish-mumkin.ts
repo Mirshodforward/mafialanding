@@ -38,7 +38,7 @@ const post: BlogPost = {
         "p": "Mafiyani aniqlashning eng ishonchli usuli — o‘yinchining kimga ovoz bergani va keyin buni qanday izohlashini solishtirishdir. Agar ularning sababi va ovozlari o‘rtasida ziddiyat bo‘lsa, bu kuchli shubha tug‘diradi."
       },
       {
-        "p": "<strong>Misol:</strong> Aziz Malika’ga ovoz berdi va «Men u bilan muhokama qilishimga qarshi edim» dedi. Keyin esa muhokamada u Malika’ni himoya qilib, «U aniq sabablar keltirdi» dedi. Bu yerda ovoz («unga qarshi edim») va keyingi gap («uni himoya qilyapman») bir-biriga to‘g‘ri kelmaydi. Bu Azizning o‘z pozitsiyasini yashirishga harakat qilayotganini ko‘rsatishi mumkin."
+        "p": "<strong>Misol:</strong> Aziz Malikaga ovoz berdi va «Men u bilan muhokama qilishimga qarshi edim» dedi. Keyin esa muhokamada u Malikani himoya qilib, «U aniq sabablar keltirdi» dedi. Bu yerda ovoz («unga qarshi edim») va keyingi gap («uni himoya qilyapman») bir-biriga to‘g‘ri kelmaydi. Bu Azizning o‘z pozitsiyasini yashirishga harakat qilayotganini ko‘rsatishi mumkin."
       },
       {
         "h2": "Tahlil: birinchi qisqa suhbat misoli"
@@ -57,23 +57,23 @@ const post: BlogPost = {
             [
               "Malika",
               "Bobur",
-              "«Men Bobur’ga ovoz berdim, chunki u jim turibdi. Menimcha, u nimani yashiryapti.»"
+              "«Men Boburga ovoz berdim, chunki u jim turibdi. Menimcha, u nimani yashiryapti.»"
             ],
             [
               "Bobur",
               "Aziz",
-              "«Aziz’ga ovoz berdim, chunki u o‘ta faol va hamma ustidan bosim o‘tkazayotganday tuyuldi.»"
+              "«Azizga ovoz berdim, chunki u o‘ta faol va hamma ustidan bosim o‘tkazayotganday tuyuldi.»"
             ],
             [
               "Aziz",
               "Malika",
-              "«Malika’ga ovoz berdim. Men unga qarshi edim, lekin u aniq sabablar keltirdi.»"
+              "«Malikaga ovoz berdim. Men unga qarshi edim, lekin u aniq sabablar keltirdi.»"
             ]
           ]
         }
       },
       {
-        "p": "<strong>Tahlil:</strong> Aziz’ning gaplari o‘z ovoziga mos kelmaydi. U Malika’ga qarshi ekanligini aytdi, lekin keyin uni himoya qilmoqda. Bu ziddiyat Aziz’ni birinchi gumondor qiladi."
+        "p": "<strong>Tahlil:</strong> Azizning gaplari o‘z ovoziga mos kelmaydi. U Malikaga qarshi ekanligini aytdi, lekin keyin uni himoya qilmoqda. Bu ziddiyat Azizni birinchi gumondor qiladi."
       },
       {
         "cta": {
@@ -89,7 +89,7 @@ const post: BlogPost = {
         "p": "Ko‘pchilik yangi o‘yinchilar hayajonli ovoz yoki titroqni mafiya belgisi deb o‘qiydi. Bu katta xato. Haqiqiy mafiya ko‘pincha sovuq va hissiyotsiz, chunki ular o‘z harakatlarini rejalashtirib qo‘ygan bo‘ladi. Shuning uchun hayajonga e’tibor bermasdan, ularning ovoz berish sabablari va keyingi gaplariga qarang."
       },
       {
-        "p": "<strong>Misol:</strong> Dilnoza o‘zining ovozida titrayapti va «Men aniq bilmayman» deydi. U Bobur’ga ovoz berganini eslaysiz. Keyin u muhokamada aytadi: «Bobur’ga ovoz berdim, chunki u o‘tgan ovozda hech narsa demadi.» Bu yerda hayajon bor, lekin uning gap va ovoz sababi bir-biriga mos — u aniq sabab keltirmoqda. Bu uning hayajoniga qaramay, mafiya bo‘lmasligi mumkinligini ko‘rsatadi."
+        "p": "<strong>Misol:</strong> Dilnoza o‘zining ovozida titrayapti va «Men aniq bilmayman» deydi. U Boburga ovoz berganini eslaysiz. Keyin u muhokamada aytadi: «Boburga ovoz berdim, chunki u o‘tgan ovozda hech narsa demadi.» Bu yerda hayajon bor, lekin uning gap va ovoz sababi bir-biriga mos — u aniq sabab keltirmoqda. Bu uning hayajoniga qaramay, mafiya bo‘lmasligi mumkinligini ko‘rsatadi."
       },
       {
         "h2": "Tahlil: ikkinchi qisqa suhbat misoli"
@@ -108,23 +108,23 @@ const post: BlogPost = {
             [
               "Sardor",
               "Dilnoza",
-              "«Men Dilnoza’ga ovoz berdim, chunki u ko‘p gapiryapti.»"
+              "«Men Dilnozaga ovoz berdim, chunki u ko‘p gapiryapti.»"
             ],
             [
               "Dilnoza",
               "Bobur",
-              "«Men Bobur’ga ovoz berdim, chunki u jim va shubhali.»"
+              "«Men Boburga ovoz berdim, chunki u jim va shubhali.»"
             ],
             [
               "Bobur",
               "Sardor",
-              "«Sardor’ga ovoz berdim. U hamma narsani juda batafsil tushuntirayotganday tuyuldi — bu tabiiy emas.»"
+              "«Sardorga ovoz berdim, chunki u bugun hech kimga ovoz bermadi.»"
             ]
           ]
         }
       },
       {
-        "p": "<strong>Yechim:</strong> Bobur’ning sababi («batafsil tushuntiradi») haqiqiy holatga mos kelmaydi — Sardor juda oz gapirgan edi. Bu ziddiyat Bobur’ni gumondor qiladi."
+        "p": "<strong>Yechim:</strong> Boburning sababi jadvalga mos kelmaydi: u «Sardor hech kimga ovoz bermadi» deydi, Sardor esa Dilnozaga ovoz bergan. Shuning uchun birinchi bo‘lib Boburdan izoh so‘rang."
       },
       {
         "h2": "Mafiyani topish uchun uchta samarali savol"
@@ -150,13 +150,13 @@ const post: BlogPost = {
       },
       {
         "ul": [
-          "Kamol: «Sevara’ga ovoz berdim, chunki u kun boshida menga shubha bilan qaradi.»",
-          "Sevara: «Men Farhod’ga ovoz berdim, chunki u butun kun davomida faqat Kamol’ga qarshi gapirdi.»",
-          "Farhod: «Kamol’ga ovoz berdim. U Sevara’ni himoya qilmoqchi bo‘lyapti, lekin ular birga o‘ynashyapti degan dalil yo‘q.»"
+          "Kamol: «Sevaraga ovoz berdim, chunki u kun boshida menga shubha bilan qaradi.»",
+          "Sevara: «Men Farhodga ovoz berdim, chunki u butun kun davomida faqat Kamolga qarshi gapirdi.»",
+          "Farhod: «Kamolga ovoz berdim. U Sevarani himoya qilmoqchi bo‘lyapti, lekin ular birga o‘ynashyapti degan dalil yo‘q.»"
         ]
       },
       {
-        "p": "<strong>Yechimni tekshirish:</strong> Farhod’ning sababi («Kamol Sevara’ni himoya qilmoqchi») haqiqiy muhokamaga mos kelmaydi — Kamol Sevara’ga ovoz bergan edi. Bu ziddiyat Farhod’ni gumondor qiladi."
+        "p": "<strong>Yechimni tekshirish:</strong> Farhodning sababi («Kamol Sevarani himoya qilmoqchi») haqiqiy muhokamaga mos kelmaydi — Kamol Sevaraga ovoz bergan edi. Bu ziddiyat Farhodni gumondor qiladi."
       },
       {
         "p": "Bunday mashqlarni o‘zingiz ham qilishingiz mumkin. <a href=\"https://game.mafiaonline.uz\" target=\"_blank\" rel=\"noopener\">Mafia Online’da</a> ochiq xonaga qo‘shilib, ovozlarni yozib oling va keyin suhbatda kim nima dedi, solishtiring."
@@ -374,13 +374,13 @@ const post: BlogPost = {
             [
               "Бобур",
               "Сардор",
-              "«Проголосовал за Сардора. Мне показалось, что он всё объясняет слишком подробно — это неестественно.»"
+              "«Я проголосовал за Сардора, потому что он сегодня ни за кого не голосовал.»"
             ]
           ]
         }
       },
       {
-        "p": "<strong>Решение:</strong> Причина Бобура («слишком подробно объясняет») не соответствует действительности — Сардор говорил очень мало. Это противоречие делает Бобура подозреваемым."
+        "p": "<strong>Решение:</strong> Причина Бобура не сходится с таблицей: он говорит, что Сардор ни за кого не голосовал, а Сардор проголосовал за Дилнозу. Поэтому первым попросите объясниться Бобура."
       },
       {
         "p": "Вы можете делать такие упражнения и сами. Присоединяйтесь к открытой комнате в <a href=\"https://game.mafiaonline.uz\" target=\"_blank\" rel=\"noopener\">Mafia Online</a>, записывайте голосования и сравнивайте, кто что сказал в обсуждении."
@@ -560,7 +560,7 @@ const post: BlogPost = {
         ]
       },
       {
-        "p": "Remember the answers to these questions. Then compare them with what they said earlier in subsequent days. You can find a set of such questions in the article about <a href=\"/en/blog/mafiya-oyini-uchun-savollaharlar\">questions to ask in a Mafia game</a>."
+        "p": "Remember the answers to these questions. Then compare them with what they said earlier in subsequent days. You can find a set of such questions in the article about <a href=\"/en/blog/mafiya-oyini-uchun-savollar\">questions to ask in a Mafia game</a>."
       },
       {
         "h2": "Practice: Test Yourself"
@@ -589,13 +589,13 @@ const post: BlogPost = {
             [
               "Bob",
               "Steve",
-              "“I voted for Steve. He seems to be explaining everything in too much detail—it feels unnatural.”"
+              "“I voted for Steve because he didn’t vote for anyone today.”"
             ]
           ]
         }
       },
       {
-        "p": "<strong>Solution:</strong> Bob’s reason (“explaining in too much detail”) doesn’t match the actual situation—Steve spoke very little. This contradiction makes Bob the suspect."
+        "p": "<strong>Solution:</strong> Bob’s reason doesn’t match the table: he says Steve didn’t vote for anyone, but Steve voted for Diana. So Bob is the first player to ask for an explanation."
       },
       {
         "p": "You can do such exercises yourself. Join an open room in <a href=\"https://game.mafiaonline.uz\" target=\"_blank\" rel=\"noopener\">Mafia Online</a>, note down the votes, and then compare them with what was said in the discussion."
@@ -634,7 +634,7 @@ const post: BlogPost = {
         "links": [
           {
             "label": "questions to ask in a Mafia game",
-            "href": "/en/blog/mafiya-oyini-uchun-savollaharlar"
+            "href": "/en/blog/mafiya-oyini-uchun-savollar"
           },
           {
             "label": "effective questions for a Mafia game",
