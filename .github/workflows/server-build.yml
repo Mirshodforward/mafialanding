@@ -1,0 +1,50 @@
+name: server-build
+# Saytni GitHub quradi, asosiy server tayyor arxivni o'zi yuklab oladi (server kaliti bu yerda yo'q).
+# Natija: "server-build" relizidagi <commit>.tar.zst va <commit>.sha256; build yiqilsa <commit>.failed
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      GH_TOKEN: ${{ github.token }}
+      TAG: server-build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.20.2
+      - run: npm install -g --no-audit --no-fund npm@11.17.0
+      - run: npm ci --no-audit --no-fund --loglevel=error
+      - run: npm run build
+      - name: Arxiv
+        run: |
+          out=dist
+          test -f "$out/index.html"
+          mkdir "$RUNNER_TEMP/stage" && cp -RL "$out/." "$RUNNER_TEMP/stage/"
+          tar -C "$RUNNER_TEMP/stage" -c . | zstd -T0 -9 -q -o "$GITHUB_SHA.tar.zst"
+          sha256sum "$GITHUB_SHA.tar.zst" > "$GITHUB_SHA.sha256"
+          ls -l "$GITHUB_SHA".*; find "$RUNNER_TEMP/stage" -type f | wc -l
+      - name: Relizga yuklash
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "Server uchun tayyor build" --notes "Avtomatik. Asosiy server shu yerdan yuklab oladi." || true
+          gh release upload "$TAG" "$GITHUB_SHA.tar.zst" --clobber
+          # .sha256 oxirida: server uni ko'rsa, arxiv to'liq tayyor
+          gh release upload "$TAG" "$GITHUB_SHA.sha256" --clobber
+      - name: Eskilarini tozalash (oxirgi 3 ta commit qoladi)
+        continue-on-error: true
+        run: |
+          gh release view "$TAG" --json assets --jq '[.assets[]|{n:.name,s:(.name|split(".")[0]),t:.createdAt}]|group_by(.s)|sort_by(map(.t)|max)|reverse|.[3:][][].n' |
+            while read -r n; do gh release delete-asset "$TAG" "$n" -y; done
+      - name: Yiqilsa belgi qo'yish
+        if: failure()
+        run: |
+          echo "$GITHUB_RUN_ID" > "$GITHUB_SHA.failed"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "Server uchun tayyor build" --notes "Avtomatik."
+          gh release upload "$TAG" "$GITHUB_SHA.failed" --clobber
